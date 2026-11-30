@@ -1,0 +1,19 @@
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Downloaded GEO archive and extracted files
+data/GSE103001/
+
+# Generated analysis outputs
+data/GSE103001_counts_matrix.csv
+results/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# R package build/check artifacts
+*.Rcheck/
