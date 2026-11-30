@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   analysis:
@@ -35,6 +35,27 @@ jobs:
       - name: Run paired RNA-seq analysis and generate figures
         run: Rscript scripts/make_GSE103001_figures.R
 
+      - name: Publish figures to the repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/figures
+          cp results/GSE103001/volcano_plot.png docs/figures/
+          cp results/GSE103001/pca_plot.png docs/figures/
+          cp results/GSE103001/top_variable_genes_heatmap.png docs/figures/
+          if [ -f results/GSE103001/apoptosis_gene_expression.png ]; then
+            cp results/GSE103001/apoptosis_gene_expression.png docs/figures/
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/figures/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish latest GSE103001 analysis figures"
+            git push
+          else
+            echo "Figures are already up to date."
+          fi
+
       - name: Upload reproducible analysis outputs
         uses: actions/upload-artifact@v4
         with:
@@ -54,6 +75,7 @@ jobs:
             echo "- Contrast: Tumour vs paired adjacent normal"
             echo "- Model: DESeq2, ~ patient_id + group"
             echo "- Main output: differential expression table and figures"
+            echo "- Figures: published in docs/figures and displayed in README"
             echo "- Download: Actions run → Artifacts → GSE103001-RNA-seq-results"
             echo "- Interpretation: patient-tissue association; not a beta-cyclocitral treatment experiment"
           } >> "$GITHUB_STEP_SUMMARY"
