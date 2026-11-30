@@ -40,6 +40,28 @@ design = ~ patient_id + group
 
 The primary contrast is **Tumour versus Normal**. Differential-expression significance is assessed using Benjamini–Hochberg adjusted p-values. The volcano plot additionally highlights genes with an absolute log2 fold change of at least 1.
 
+## Visual results
+
+The latest figures are published directly in this repository after a successful analysis run.
+
+### Principal component analysis (PCA)
+
+![PCA of variance-stabilized counts](docs/figures/pca_plot.png)
+
+### Differential-expression overview
+
+![Volcano plot](docs/figures/volcano_plot.png)
+
+### Top variable genes
+
+![Heatmap of top variable genes](docs/figures/top_variable_genes_heatmap.png)
+
+### Apoptosis-associated genes
+
+![Paired expression of apoptosis-associated genes](docs/figures/apoptosis_gene_expression.png)
+
+If a figure is not yet displayed, the first workflow run after enabling figure publishing may still be running. The full-resolution plots and tables are also available from the latest successful run under **Actions → Artifacts**.
+
 ## Run the analysis
 
 Use R with a compatible Bioconductor installation.
