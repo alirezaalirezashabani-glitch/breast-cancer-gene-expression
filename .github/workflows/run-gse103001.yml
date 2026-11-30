@@ -35,27 +35,6 @@ jobs:
       - name: Run paired RNA-seq analysis and generate figures
         run: Rscript scripts/make_GSE103001_figures.R
 
-      - name: Publish figures to the repository
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p docs/figures
-          cp results/GSE103001/volcano_plot.png docs/figures/
-          cp results/GSE103001/pca_plot.png docs/figures/
-          cp results/GSE103001/top_variable_genes_heatmap.png docs/figures/
-          if [ -f results/GSE103001/apoptosis_gene_expression.png ]; then
-            cp results/GSE103001/apoptosis_gene_expression.png docs/figures/
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/figures/*.png
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish latest GSE103001 analysis figures"
-            git push
-          else
-            echo "Figures are already up to date."
-          fi
-
       - name: Upload reproducible analysis outputs
         uses: actions/upload-artifact@v4
         with:
@@ -79,3 +58,35 @@ jobs:
             echo "- Download: Actions run → Artifacts → GSE103001-RNA-seq-results"
             echo "- Interpretation: patient-tissue association; not a beta-cyclocitral treatment experiment"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  publish_figures:
+    runs-on: ubuntu-latest
+    needs: analysis
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download analysis outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: GSE103001-RNA-seq-results
+          path: artifact
+
+      - name: Publish figures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/figures
+          find artifact -type f -name '*.png' -exec cp {} docs/figures/ \;
+          test -s docs/figures/volcano_plot.png
+          test -s docs/figures/pca_plot.png
+          test -s docs/figures/top_variable_genes_heatmap.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/figures/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish latest GSE103001 analysis figures"
+            git push
+          else
+            echo "Figures are already up to date."
+          fi
