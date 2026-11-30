@@ -31,16 +31,16 @@ The script generates:
 - `results/GSE103001/analysis_sample_metadata.csv`
 - `results/GSE103001/sessionInfo.txt`
 
-The DESeq2 model is paired (`~ patient_id + group)), comparing tumour with adjacent normal tissue. The script checks that each patient has exactly one sample in each group, uses raw integer counts for DESeq2, and uses normalized counts only for visualization.
+The DESeq2 model is paired (`~ patient_id + group`), comparing tumour with adjacent normal tissue. The script checks that each patient has exactly one sample in each group, uses raw integer counts for DESeq2, and uses normalized counts only for visualization.
 
 ## 3. Download outputs from GitHub Actions
 
-The workflow automatically uploads generated outputs as the artifact `GSE103001-RNA-seq-results`:
+The workflow uploads generated outputs as the artifact `GSE103001-RNA-seq-results`:
 
 1. Open the repository's **Actions** tab.
 2. Select the latest successful **Run GSE103001 RNA-seq analysis**.
 3. Download the artifact from the **Artifacts** section of the run summary.
 
-Artifacts are retained for 30 days. The workflow does not try to commit results from inside the Bioconductor container; this avoids the earlier Git working-directory error.
+Artifacts are retained for 30 days. The workflow does not commit generated results from inside the Bioconductor container.
 
 **Interpretation boundary:** GSE103001 is a paired patient-tissue cohort of ER-positive breast cancers. It is not an MCF-7 beta-cyclocitral/nanoparticle treatment experiment, so its results cannot establish treatment effects.
